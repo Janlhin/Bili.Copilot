@@ -13,6 +13,7 @@ using Richasy.MpvKernel.Core.Enums;
 using Richasy.WinUIKernel.AI.ViewModels;
 using Richasy.WinUIKernel.Share;
 using Richasy.WinUIKernel.Share.Toolkits;
+using System.Diagnostics;
 using Windows.Storage;
 using Windows.System;
 
@@ -149,11 +150,19 @@ public sealed partial class SettingsPageViewModel : AISettingsViewModelBase
         try
         {
             var path = await AppToolkit.EnsureMpvConfigExistAsync();
-            var file = await StorageFile.GetFileFromPathAsync(path).AsTask();
-            var isSuccess = await Launcher.LaunchFileAsync(file).AsTask();
-            if (!isSuccess)
+            if (PortableToolkit.IsPackaged)
             {
-                await AppToolkit.OpenAndSelectFileInExplorerAsync(file.Path, false);
+                var file = await StorageFile.GetFileFromPathAsync(path).AsTask();
+                var isSuccess = await Launcher.LaunchFileAsync(file).AsTask();
+                if (!isSuccess)
+                {
+                    await AppToolkit.OpenAndSelectFileInExplorerAsync(file.Path, false);
+                }
+            }
+            else
+            {
+                // 无包标识时 GetFileFromPathAsync/Launcher 会触发 stowed exception, 改用 shell execute.
+                _ = Process.Start(new ProcessStartInfo { FileName = path, UseShellExecute = true });
             }
 
             var isFirstOpen = SettingsToolkit.ReadLocalSetting(SettingNames.FirstOpenMpvEditor, true);
@@ -279,7 +288,14 @@ public sealed partial class SettingsPageViewModel : AISettingsViewModelBase
             Directory.CreateDirectory(DefaultDownloadPath);
         }
 
-        await Launcher.LaunchFolderPathAsync(DefaultDownloadPath);
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchFolderPathAsync(DefaultDownloadPath);
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = DefaultDownloadPath, UseShellExecute = true });
+        }
     }
 
     [RelayCommand]

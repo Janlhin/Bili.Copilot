@@ -2,11 +2,13 @@
 
 using BiliCopilot.UI.Models;
 using BiliCopilot.UI.Pages.Overlay;
+using BiliCopilot.UI.Toolkits;
 using BiliCopilot.UI.ViewModels.Core;
 using Richasy.BiliKernel.Models.Appearance;
 using Richasy.BiliKernel.Models.Article;
 using Richasy.BiliKernel.Models.Media;
 using Richasy.BiliKernel.Models.User;
+using System.Diagnostics;
 using Windows.System;
 
 namespace BiliCopilot.UI.Controls;
@@ -61,7 +63,15 @@ public sealed partial class Pinner : PinnerBase
         }
         else if (item.Type == Models.Constants.PinContentType.Live)
         {
-            await Launcher.LaunchUriAsync(new Uri($"https://live.bilibili.com/{item.Id}"));
+            var url = $"https://live.bilibili.com/{item.Id}";
+            if (PortableToolkit.IsPackaged)
+            {
+                await Launcher.LaunchUriAsync(new Uri(url));
+            }
+            else
+            {
+                _ = Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+            }
         }
         else if (item.Type == Models.Constants.PinContentType.Article)
         {

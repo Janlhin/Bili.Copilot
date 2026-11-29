@@ -10,6 +10,7 @@ using Humanizer;
 using Microsoft.Extensions.Logging;
 using Richasy.BiliKernel.Bili.User;
 using Richasy.BiliKernel.Models.Media;
+using System.Diagnostics;
 using Windows.System;
 using WinRT;
 
@@ -50,7 +51,14 @@ public sealed partial class LiveItemViewModel : ViewModelBase<LiveInformation>
     [RelayCommand]
     private async Task PlayAsync()
     {
-        await Launcher.LaunchUriAsync(new Uri(GetWebUrl()));
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchUriAsync(new Uri(GetWebUrl()));
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = GetWebUrl(), UseShellExecute = true });
+        }
     }
 
     [RelayCommand]

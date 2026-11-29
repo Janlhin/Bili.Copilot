@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bili Copilot. All rights reserved.
 
+using System.Diagnostics;
 using BiliCopilot.UI.Models;
 using BiliCopilot.UI.Models.Constants;
 using BiliCopilot.UI.Pages.Overlay;
@@ -160,6 +161,11 @@ public sealed partial class VideoConnectorViewModel
     [RelayCommand]
     private void ShareVideoUrl()
     {
+        if (!PortableToolkit.IsPackaged)
+        {
+            return;
+        }
+
         var handle = this.Get<AppViewModel>().ActivatedWindow.GetWindowHandle();
         var transferManager = DataTransferManagerInterop.GetForWindow(handle);
         transferManager.DataRequested += OnTransferDataRequested;
@@ -181,7 +187,16 @@ public sealed partial class VideoConnectorViewModel
 
     [RelayCommand]
     private Task OpenInBrowserAsync()
-        => Launcher.LaunchUriAsync(new Uri(GetWebLink())).AsTask();
+    {
+        var url = GetWebLink();
+        if (PortableToolkit.IsPackaged)
+        {
+            return Launcher.LaunchUriAsync(new Uri(url)).AsTask();
+        }
+
+        Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        return Task.CompletedTask;
+    }
 
     [RelayCommand]
     private void OpenUserSpace()

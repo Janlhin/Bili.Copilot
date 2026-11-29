@@ -1,8 +1,10 @@
 ﻿// Copyright (c) Bili Copilot. All rights reserved.
 
 using BiliCopilot.UI.Forms;
+using BiliCopilot.UI.Toolkits;
 using BiliCopilot.UI.ViewModels.Core;
 using BiliCopilot.UI.ViewModels.View;
+using System.Diagnostics;
 using Windows.System;
 
 namespace BiliCopilot.UI.Pages;
@@ -40,10 +42,30 @@ public sealed partial class StartupPage : StartupPageBase
     }
 
     private async void OnRepoButtonClickAsync(object sender, RoutedEventArgs e)
-        => await Launcher.LaunchUriAsync(new Uri("https://github.com/Richasy/Bili.Copilot"));
+    {
+        var url = "https://github.com/Richasy/Bili.Copilot";
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchUriAsync(new Uri(url));
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+        }
+    }
 
     private async void OnBiliButtonClickAsync(object sender, RoutedEventArgs e)
-        => await Launcher.LaunchUriAsync(new Uri("https://space.bilibili.com/5992670"));
+    {
+        var url = "https://space.bilibili.com/5992670";
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchUriAsync(new Uri(url));
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+        }
+    }
 
     private void OnRefreshQRButtonClick(object sender, RoutedEventArgs e)
         => ViewModel.ReloadQRCodeCommand.Execute(default);

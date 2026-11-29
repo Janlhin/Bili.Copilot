@@ -10,6 +10,7 @@ using Richasy.BiliKernel.Bili.Media;
 using Richasy.BiliKernel.Bili.User;
 using Richasy.BiliKernel.Models;
 using Richasy.BiliKernel.Models.Media;
+using System.Diagnostics;
 using Windows.System;
 using WinRT;
 
@@ -58,7 +59,15 @@ public sealed partial class SeasonItemViewModel : ViewModelBase<SeasonInformatio
 
     [RelayCommand]
     private Task OpenInBroswerAsync()
-        => Launcher.LaunchUriAsync(new Uri(GetWebUrl())).AsTask();
+    {
+        if (PortableToolkit.IsPackaged)
+        {
+            return Launcher.LaunchUriAsync(new Uri(GetWebUrl())).AsTask();
+        }
+
+        _ = Process.Start(new ProcessStartInfo { FileName = GetWebUrl(), UseShellExecute = true });
+        return Task.CompletedTask;
+    }
 
     [RelayCommand]
     private async Task FollowAsync()

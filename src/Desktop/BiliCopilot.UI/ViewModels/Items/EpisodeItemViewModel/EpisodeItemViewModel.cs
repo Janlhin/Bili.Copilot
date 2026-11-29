@@ -6,6 +6,7 @@ using BiliCopilot.UI.Toolkits;
 using BiliCopilot.UI.ViewModels.Core;
 using CommunityToolkit.Mvvm.Input;
 using Richasy.BiliKernel.Models.Media;
+using System.Diagnostics;
 using Windows.System;
 using WinRT;
 
@@ -55,7 +56,15 @@ public sealed partial class EpisodeItemViewModel : ViewModelBase<EpisodeInformat
 
     [RelayCommand]
     private Task OpenInBroswerAsync()
-        => Launcher.LaunchUriAsync(new Uri(GetWebUrl())).AsTask();
+    {
+        if (PortableToolkit.IsPackaged)
+        {
+            return Launcher.LaunchUriAsync(new Uri(GetWebUrl())).AsTask();
+        }
+
+        _ = Process.Start(new ProcessStartInfo { FileName = GetWebUrl(), UseShellExecute = true });
+        return Task.CompletedTask;
+    }
 
     [RelayCommand]
     private void Pin()

@@ -10,6 +10,7 @@ using Humanizer;
 using Microsoft.Extensions.Logging;
 using Richasy.BiliKernel.Bili.User;
 using Richasy.BiliKernel.Models.Media;
+using System.Diagnostics;
 using System.Globalization;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Globalization;
@@ -159,7 +160,16 @@ public sealed partial class VideoItemViewModel : ViewModelBase<VideoInformation>
 
     [RelayCommand]
     private async Task OpenInBroswerAsync()
-        => await Windows.System.Launcher.LaunchUriAsync(GetWebUri()).AsTask();
+    {
+        if (PortableToolkit.IsPackaged)
+        {
+            await Windows.System.Launcher.LaunchUriAsync(GetWebUri()).AsTask();
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = GetWebUri().ToString(), UseShellExecute = true });
+        }
+    }
 
     [RelayCommand]
     private void CopyUri()

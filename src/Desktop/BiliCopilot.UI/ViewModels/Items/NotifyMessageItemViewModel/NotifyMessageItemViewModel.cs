@@ -4,6 +4,7 @@ using BiliCopilot.UI.Toolkits;
 using CommunityToolkit.Mvvm.Input;
 using Humanizer;
 using Richasy.BiliKernel.Models.User;
+using System.Diagnostics;
 using Windows.System;
 using WinRT;
 
@@ -55,7 +56,14 @@ public sealed partial class NotifyMessageItemViewModel : ViewModelBase<NotifyMes
 
         if (sourceId.StartsWith("http"))
         {
-            await Launcher.LaunchUriAsync(new Uri(sourceId)).AsTask();
+            if (PortableToolkit.IsPackaged)
+            {
+                await Launcher.LaunchUriAsync(new Uri(sourceId)).AsTask();
+            }
+            else
+            {
+                _ = Process.Start(new ProcessStartInfo { FileName = sourceId, UseShellExecute = true });
+            }
         }
     }
 }

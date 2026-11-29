@@ -198,7 +198,15 @@ public sealed partial class AppViewModel : ViewModelBase
     {
         var packVersion = AppVersionToolkit.GetVersion();
         var url = $"https://github.com/Richasy/Bili.Copilot/releases/tag/v{packVersion}";
-        await Launcher.LaunchUriAsync(new Uri(url));
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchUriAsync(new Uri(url));
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+        }
+
         HideUpdate();
     }
 

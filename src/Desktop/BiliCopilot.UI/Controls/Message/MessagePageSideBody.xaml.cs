@@ -20,7 +20,10 @@ public sealed partial class MessagePageSideBody : MessagePageControlBase
         ViewModel.SectionInitialized += OnSectionInitialized;
         ViewModel.ChatSessionsUpdated += OnChatSessionsUpdatedAsync;
         SectionView.SelectionChanged += OnSectionSelectionChanged;
-        SectionView.ScrollView.ViewChanged += OnViewChanged;
+        if (SectionView.ScrollView is not null)
+        {
+            SectionView.ScrollView.ViewChanged += OnViewChanged;
+        }
         CheckSectionSelection();
     }
 
@@ -31,7 +34,10 @@ public sealed partial class MessagePageSideBody : MessagePageControlBase
         ViewModel.SectionInitialized -= OnSectionInitialized;
         ViewModel.ChatSessionsUpdated -= OnChatSessionsUpdatedAsync;
         SectionView.SelectionChanged -= OnSectionSelectionChanged;
-        SectionView.ScrollView.ViewChanged -= OnViewChanged;
+        if (SectionView.ScrollView is not null)
+        {
+            SectionView.ScrollView.ViewChanged -= OnViewChanged;
+        }
     }
 
     private void OnSectionInitialized(object? sender, EventArgs e)
@@ -47,6 +53,11 @@ public sealed partial class MessagePageSideBody : MessagePageControlBase
     {
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
+            if (SectionView.ScrollView is null)
+            {
+                return;
+            }
+
             if (SectionView.ScrollView.ExtentHeight - SectionView.ScrollView.ViewportHeight - SectionView.ScrollView.VerticalOffset <= 240)
             {
                 ViewModel.LoadChatSessionsCommand.Execute(default);

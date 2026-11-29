@@ -2,6 +2,7 @@
 
 using BiliCopilot.UI.Toolkits;
 using Richasy.MpvKernel;
+using System.Diagnostics;
 using Windows.Storage;
 using Windows.System;
 
@@ -21,8 +22,15 @@ public sealed partial class LoggerSettingControl : SettingsPageControlBase
 
     private async void OnOpenLoggerFolderButtonClick(object sender, RoutedEventArgs e)
     {
-        var folder = await StorageFolder.GetFolderFromPathAsync(LoggerFolder).AsTask();
-        _ = await Launcher.LaunchFolderAsync(folder).AsTask();
+        if (PortableToolkit.IsPackaged)
+        {
+            var folder = await StorageFolder.GetFolderFromPathAsync(LoggerFolder).AsTask();
+            _ = await Launcher.LaunchFolderAsync(folder).AsTask();
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = LoggerFolder, UseShellExecute = true });
+        }
     }
 
     protected override void OnControlLoaded()

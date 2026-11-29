@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bili Copilot. All rights reserved.
 
+using System.Diagnostics;
 using BiliCopilot.UI.Models;
 using BiliCopilot.UI.Models.Constants;
 using BiliCopilot.UI.Toolkits;
@@ -143,6 +144,11 @@ public sealed partial class PgcConnectorViewModel
     [RelayCommand]
     private void ShareEpisodeUrl()
     {
+        if (!PortableToolkit.IsPackaged)
+        {
+            return;
+        }
+
         var handle = this.Get<AppViewModel>().ActivatedWindow.GetWindowHandle();
         var transferManager = DataTransferManagerInterop.GetForWindow(handle);
         transferManager.DataRequested += OnTransferDataRequested;
@@ -166,7 +172,14 @@ public sealed partial class PgcConnectorViewModel
     private async Task OpenInBrowserAsync()
     {
         var url = GetEpisodeUrl();
-        await Launcher.LaunchUriAsync(new Uri(url)).AsTask();
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchUriAsync(new Uri(url)).AsTask();
+        }
+        else
+        {
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
     }
 
     [RelayCommand]

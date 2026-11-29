@@ -6,6 +6,7 @@ using BiliCopilot.UI.ViewModels.Core;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.Web.WebView2.Core;
 using Richasy.BiliKernel.Models.Article;
+using System.Diagnostics;
 using System.Text.Json;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.System;
@@ -137,7 +138,15 @@ public sealed partial class ArticleReader : LayoutUserControlBase
             switch (name)
             {
                 case "LinkClick":
-                    _ = await Launcher.LaunchUriAsync(new Uri(data)).AsTask();
+                    if (PortableToolkit.IsPackaged)
+                    {
+                        _ = await Launcher.LaunchUriAsync(new Uri(data)).AsTask();
+                    }
+                    else
+                    {
+                        _ = Process.Start(new ProcessStartInfo { FileName = new Uri(data).ToString(), UseShellExecute = true });
+                    }
+
                     break;
             }
         }
@@ -151,7 +160,14 @@ public sealed partial class ArticleReader : LayoutUserControlBase
         }
 
         var uri = new Uri($"https://cn.bing.com/search?q={Uri.EscapeDataString(_selectedText)}");
-        await Launcher.LaunchUriAsync(uri).AsTask();
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchUriAsync(uri).AsTask();
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = uri.ToString(), UseShellExecute = true });
+        }
     }
 
     private void OnCopyItemClick(object sender, RoutedEventArgs e)

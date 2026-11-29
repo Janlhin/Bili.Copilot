@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using Richasy.BiliKernel.Bili.Authorization;
 using Richasy.BiliKernel.Bili.User;
+using System.Diagnostics;
 using Windows.System;
 
 namespace BiliCopilot.UI.ViewModels.Components;
@@ -118,7 +119,15 @@ public sealed partial class AccountViewModel : ViewModelBase
             return;
         }
 
-        await Launcher.LaunchUriAsync(new Uri($"https://space.bilibili.com/{MyProfile.User.Id}"));
+        var url = $"https://space.bilibili.com/{MyProfile.User.Id}";
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchUriAsync(new Uri(url));
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+        }
     }
 
     [RelayCommand]

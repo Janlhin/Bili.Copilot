@@ -10,6 +10,7 @@ using Humanizer;
 using Microsoft.Extensions.Logging;
 using Richasy.BiliKernel.Bili.User;
 using Richasy.BiliKernel.Models.Article;
+using System.Diagnostics;
 using System.Globalization;
 using Windows.Globalization;
 using WinRT;
@@ -63,7 +64,14 @@ public sealed partial class ArticleItemViewModel : ViewModelBase<ArticleInformat
     private async Task OpenInBroswerAsync()
     {
         var url = $"https://www.bilibili.com/read/cv{Data.Identifier.Id}";
-        await Windows.System.Launcher.LaunchUriAsync(new Uri(url));
+        if (PortableToolkit.IsPackaged)
+        {
+            await Windows.System.Launcher.LaunchUriAsync(new Uri(url));
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+        }
     }
 
     [RelayCommand]

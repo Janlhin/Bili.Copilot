@@ -119,6 +119,11 @@ public sealed partial class GalleryPageViewModel : ViewModelBase
     [RelayCommand]
     private async Task SetWallPaperOrLockScreenAsync(bool isWallPaper)
     {
+        if (!PortableToolkit.IsPackaged)
+        {
+            return;
+        }
+
         if (SelectedImage is null)
         {
             return;

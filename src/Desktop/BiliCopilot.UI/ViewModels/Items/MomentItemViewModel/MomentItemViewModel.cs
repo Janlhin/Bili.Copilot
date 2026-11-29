@@ -12,6 +12,7 @@ using Richasy.BiliKernel.Bili.User;
 using Richasy.BiliKernel.Models.Appearance;
 using Richasy.BiliKernel.Models.Media;
 using Richasy.BiliKernel.Models.Moment;
+using System.Diagnostics;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.System;
 using WinRT;
@@ -131,7 +132,15 @@ public sealed partial class MomentItemViewModel : ViewModelBase<MomentInformatio
         }
         else if (FindInnerContent<LiveInformation>() is LiveInformation linfo)
         {
-            await Launcher.LaunchUriAsync(new Uri($"https://live.bilibili.com/{linfo.Identifier.Id}"));
+            var url = $"https://live.bilibili.com/{linfo.Identifier.Id}";
+            if (PortableToolkit.IsPackaged)
+            {
+                await Launcher.LaunchUriAsync(new Uri(url));
+            }
+            else
+            {
+                _ = Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+            }
         }
         else if (FindInnerContent<IEnumerable<BiliImage>>() is not IEnumerable<BiliImage>)
         {
@@ -192,7 +201,14 @@ public sealed partial class MomentItemViewModel : ViewModelBase<MomentInformatio
     private async Task OpenInBroswerAsync()
     {
         var url = GetMediaUrl() ?? $"https://t.bilibili.com/{Data.Id}";
-        await Launcher.LaunchUriAsync(new Uri(url));
+        if (PortableToolkit.IsPackaged)
+        {
+            await Launcher.LaunchUriAsync(new Uri(url));
+        }
+        else
+        {
+            _ = Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+        }
     }
 
     [RelayCommand]

@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using Richasy.MpvKernel.Core.Enums;
 using Richasy.WinUIKernel.Share.Toolkits;
+using System.Diagnostics;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
 using Windows.Storage.Streams;
@@ -565,17 +566,32 @@ public sealed partial class PlayerViewModel
                     return;
                 }
 
-                var file = await StorageFile.GetFileFromPathAsync(path);
-                if (action == ScreenshotAction.Copy)
+                if (PortableToolkit.IsPackaged)
                 {
+                    var file = await StorageFile.GetFileFromPathAsync(path);
+                    if (action == ScreenshotAction.Copy)
+                    {
+                        var dp = new DataPackage();
+                        dp.SetBitmap(RandomAccessStreamReference.CreateFromFile(file));
+                        Clipboard.SetContent(dp);
+                        Window?.ShowTip(ResourceToolkit.GetLocalizedString(StringNames.Copied), InfoType.Success);
+                    }
+                    else if (action == ScreenshotAction.Open)
+                    {
+                        await Launcher.LaunchFileAsync(file).AsTask();
+                    }
+                }
+                else if (action == ScreenshotAction.Copy)
+                {
+                    // 无包标识下不能用 StorageFile 获取文件引用, 改用 URI 引用复制到剪贴板.
                     var dp = new DataPackage();
-                    dp.SetBitmap(RandomAccessStreamReference.CreateFromFile(file));
+                    dp.SetBitmap(RandomAccessStreamReference.CreateFromUri(new Uri(path)));
                     Clipboard.SetContent(dp);
                     Window?.ShowTip(ResourceToolkit.GetLocalizedString(StringNames.Copied), InfoType.Success);
                 }
-                else if (action == ScreenshotAction.Open)
+                else
                 {
-                    await Launcher.LaunchFileAsync(file).AsTask();
+                    _ = Process.Start(new ProcessStartInfo { FileName = path, UseShellExecute = true });
                 }
             }
         }
