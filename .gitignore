@@ -375,4 +375,5 @@ AppPackages/
 AppPackages-AOT/
 setup.exe
 setup-aot.exe
+BiliCopilot_Setup.exe
 src/Desktop/BiliCopilot.UI/BiliCopilot.UI_SideloadKey.pfx
