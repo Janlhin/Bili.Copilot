@@ -109,7 +109,7 @@ public static class StyleExtensions
 /// <summary>
 /// 设置展开项选择卡片样式的选择器.
 /// </summary>
-public sealed class SettingsExpanderItemStyleSelector : StyleSelector
+public sealed partial class SettingsExpanderItemStyleSelector : StyleSelector
 {
     /// <summary>
     /// 默认样式.
@@ -153,7 +153,7 @@ public sealed class AppTitleBarTemplateSettings : DependencyObject
 /// <summary>
 /// 不参与虚拟化的堆叠布局，供列表控件使用.
 /// </summary>
-public sealed class NonVirtualizingStackLayout : VirtualizingLayout
+public sealed partial class NonVirtualizingStackLayout : VirtualizingLayout
 {
     /// <summary>
     /// 标识 Orientation 依赖属性.

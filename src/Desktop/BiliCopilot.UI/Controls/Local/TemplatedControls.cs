@@ -32,7 +32,7 @@ public enum ContentAlignment
 /// <summary>
 /// 可勾选的卡片按钮.
 /// </summary>
-public sealed class AppToggleCard : ToggleButton
+public sealed partial class AppToggleCard : ToggleButton
 {
     /// <summary>
     /// 标识 IsEnableCheck 依赖属性.
@@ -59,7 +59,7 @@ public sealed class AppToggleCard : ToggleButton
 /// <summary>
 /// 通用卡片按钮.
 /// </summary>
-public sealed class CardControl : Button
+public sealed partial class CardControl : Button
 {
     /// <summary>
     /// 初始化 <see cref="CardControl"/> 的新实例.
@@ -72,7 +72,7 @@ public sealed class CardControl : Button
 /// 可拖拽的卡片控件.
 /// </summary>
 [ContentProperty(Name = "Content")]
-public sealed class DraggableCardControl : LayoutControlBase
+public sealed partial class DraggableCardControl : LayoutControlBase
 {
     /// <summary>
     /// 标识 IsPointerOver 依赖属性.
@@ -144,7 +144,7 @@ public sealed class DraggableCardControl : LayoutControlBase
 /// <summary>
 /// 设置页卡片.
 /// </summary>
-public sealed class SettingsCard : ButtonBase
+public sealed partial class SettingsCard : ButtonBase
 {
     /// <summary>
     /// 标识 Header 依赖属性.
@@ -277,7 +277,7 @@ public sealed class SettingsCard : ButtonBase
 /// 可展开的设置项集合.
 /// </summary>
 [ContentProperty(Name = "Content")]
-public sealed class SettingsExpander : Control
+public sealed partial class SettingsExpander : Control
 {
     /// <summary>
     /// 标识 Items 依赖属性.

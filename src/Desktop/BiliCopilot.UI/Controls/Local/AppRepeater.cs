@@ -121,7 +121,7 @@ public sealed partial class AppRepeater : UserControl
 /// <summary>
 /// 带拉伸属性的 ItemsRepeater.
 /// </summary>
-public sealed class AppItemsRepeater : ItemsRepeater
+public sealed partial class AppItemsRepeater : ItemsRepeater
 {
     /// <summary>
     /// 标识 Stretch 依赖属性.

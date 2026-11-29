@@ -9,7 +9,7 @@ namespace BiliCopilot.UI.Controls.Local;
 /// <summary>
 /// 布尔值转可见性.
 /// </summary>
-public sealed class BoolToVisibilityConverter : IValueConverter
+public sealed partial class BoolToVisibilityConverter : IValueConverter
 {
     /// <summary>
     /// 是否反转结果.
@@ -36,7 +36,7 @@ public sealed class BoolToVisibilityConverter : IValueConverter
 /// <summary>
 /// 对象转布尔值，对象非空（或数值大于零）时为真.
 /// </summary>
-public sealed class ObjectToBoolConverter : IValueConverter
+public sealed partial class ObjectToBoolConverter : IValueConverter
 {
     /// <summary>
     /// 是否反转结果.
@@ -67,7 +67,7 @@ public sealed class ObjectToBoolConverter : IValueConverter
 /// <summary>
 /// 对象转可见性，对象为空时折叠.
 /// </summary>
-public sealed class ObjectToVisibilityConverter : IValueConverter
+public sealed partial class ObjectToVisibilityConverter : IValueConverter
 {
     /// <summary>
     /// 是否反转结果.
@@ -98,7 +98,7 @@ public sealed class ObjectToVisibilityConverter : IValueConverter
 /// <summary>
 /// 布尔值转图标变体.
 /// </summary>
-public sealed class BoolToIconVariantConverter : IValueConverter
+public sealed partial class BoolToIconVariantConverter : IValueConverter
 {
     /// <inheritdoc/>
     public object Convert(object value, Type targetType, object parameter, string language)
@@ -112,7 +112,7 @@ public sealed class BoolToIconVariantConverter : IValueConverter
 /// <summary>
 /// 只保留下方两个圆角的圆角转换器，用于展开项的连接样式.
 /// </summary>
-public sealed class CornerRadiusConverter : IValueConverter
+public sealed partial class CornerRadiusConverter : IValueConverter
 {
     /// <inheritdoc/>
     public object Convert(object value, Type targetType, object parameter, string language)

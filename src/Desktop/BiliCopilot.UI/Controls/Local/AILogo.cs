@@ -10,7 +10,7 @@ namespace BiliCopilot.UI.Controls.Local;
 /// <summary>
 /// AI 服务提供方图标.
 /// </summary>
-public sealed class AILogo : Control
+public sealed partial class AILogo : Control
 {
     /// <summary>
     /// 标识 Provider 依赖属性.

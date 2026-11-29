@@ -12,7 +12,7 @@ namespace BiliCopilot.UI.Controls.Local;
 /// 应用标题栏，支持返回按钮、标题/副标题及左右附加内容.
 /// </summary>
 [ContentProperty(Name = "Content")]
-public sealed class AppTitleBar : LayoutControlBase
+public sealed partial class AppTitleBar : LayoutControlBase
 {
     private const string BackButtonPartName = "PART_BackButton";
     private const string PaneToggleButtonPartName = "PART_PaneToggleButton";
