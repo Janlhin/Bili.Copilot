@@ -79,6 +79,12 @@ public sealed partial class IncrementVerticalScrollControl : LayoutUserControlBa
     {
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
+            // 首屏数据由页面初始化命令加载；未发生滚动时不要因为内容高度未增长而无限触发加载更多.
+            if (View.VerticalOffset <= 0)
+            {
+                return;
+            }
+
             if (View.ExtentHeight - View.ViewportHeight - View.VerticalOffset <= 800)
             {
                 LoadMoreCommand?.Execute(default);

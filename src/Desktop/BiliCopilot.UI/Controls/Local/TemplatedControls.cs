@@ -283,7 +283,7 @@ public sealed partial class SettingsExpander : Control
     /// 标识 Items 依赖属性.
     /// </summary>
     public static readonly DependencyProperty ItemsProperty = DependencyProperty.Register(
-        "Items", typeof(IList<object>), typeof(SettingsExpander), new PropertyMetadata(null));
+        "Items", typeof(IList<object>), typeof(SettingsExpander), new PropertyMetadata(new List<object>()));
 
     /// <summary>
     /// 标识 ItemsSource 依赖属性.
